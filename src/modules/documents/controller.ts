@@ -4,7 +4,6 @@ import { throwErrorOnValidation } from "@/utils/error";
 import {
   uploadBufferToCloudinary,
 } from "@/utils/cloudinary";
-import { processAndUploadToCloudinary } from "@/utils/processAndUploadToCloudinary";
 import Service from "./service";
 
 const getPositiveId = (value: string, label: string) => {
@@ -59,22 +58,12 @@ const upload = async (req: IAuthRequest) => {
 
   const folder = `student-documents/${studentId}`;
   const publicId = `document-${uploadedBy}-${Date.now()}-${randomBytes(6).toString("hex")}`;
-  const result = isImage
-    ? await processAndUploadToCloudinary({
-        buffer: file.buffer,
-        mimetype: file.mimetype,
-        folder,
-        publicId,
-        maxWidth: 2400,
-        maxHeight: 2400,
-        quality: 90,
-      })
-    : await uploadBufferToCloudinary(
-        file.buffer,
-        folder,
-        `${publicId}.pdf`,
-        "auto",
-      );
+  const result = await uploadBufferToCloudinary(
+    file.buffer,
+    folder,
+    isPdf ? `${publicId}.pdf` : publicId,
+    isPdf ? "auto" : "image",
+  );
 
   return Service.create({
     studentId,

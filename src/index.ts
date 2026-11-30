@@ -6,8 +6,6 @@ import env from "./config/env";
 import routeInit from "./routes/index";
 import logger from "./config/logger";
 import errorHandler from "./middlewares/errorHandler";
-import "@/config/scheduler";
-// Application entrypoint - updated for gift budget batch sync
 
 const startServer = async () => {
   try {
