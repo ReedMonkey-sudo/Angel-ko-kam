@@ -7,8 +7,8 @@ import openApiSpec from "./swagger";
 
 const server: Express = express();
 server.use(helmetOptions);
-server.use(express.json({ limit: "100mb" }));
-server.use(express.urlencoded({ limit: "100mb", extended: true }));
+server.use(express.json({ limit: "10mb" }));
+server.use(express.urlencoded({ limit: "10mb", extended: true }));
 server.use(corsOptions);
 server.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
 server.get("/api-docs.json", (_: Request, res: Response) => {

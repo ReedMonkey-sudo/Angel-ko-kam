@@ -4,6 +4,13 @@ import users from "./schema";
 import Repository from "./repository";
 
 class User {
+  static async count() {
+    const [{ count }] = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(users);
+    return Number(count);
+  }
+
   static async findAllAndCount(page: number, limit: number) {
     const offset = (page - 1) * limit;
     const [items, [{ count }]] = await Promise.all([
@@ -24,11 +31,10 @@ class User {
     };
   }
 
-  static async find(params: { id?: number; email?: string; phone?: string }) {
+  static async find(params: { id?: number; email?: string }) {
     const conditions = [];
     if (params.id !== undefined) conditions.push(eq(users.id, params.id));
     if (params.email !== undefined) conditions.push(eq(users.email, params.email));
-    if (params.phone !== undefined) conditions.push(eq(users.phone, params.phone));
     if (conditions.length === 0) return null;
 
     const result = await db
@@ -39,32 +45,41 @@ class User {
     return result[0] ?? null;
   }
 
+  static async findForAuth(email: string) {
+    const [user] = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
+    return user ?? null;
+  }
+
   static async create(params: typeof users.$inferInsert) {
-    const [student] = await db
+    const [user] = await db
       .insert(users)
       .values(params)
       .returning(Repository.selectQuery);
-    return student ?? null;
+    return user ?? null;
   }
 
   static async update(
-    params: Partial<Omit<typeof users.$inferInsert, "id" | "password">>,
+    params: Partial<Omit<typeof users.$inferInsert, "id">>,
     id: number,
   ) {
-    const [student] = await db
+    const [user] = await db
       .update(users)
       .set(params)
       .where(eq(users.id, id))
       .returning(Repository.selectQuery);
-    return student ?? null;
+    return user ?? null;
   }
 
   static async destroy(id: number) {
-    const [student] = await db
+    const [user] = await db
       .delete(users)
       .where(eq(users.id, id))
       .returning(Repository.selectQuery);
-    return student ?? null;
+    return user ?? null;
   }
 }
 

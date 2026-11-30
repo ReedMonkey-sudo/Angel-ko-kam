@@ -20,10 +20,7 @@ export interface IAuthRequest extends Request {
   } | MulterFile[];
   user: {
     id: number;
-    name: string;
     email: string;
-    role: string;
-    familyId?: number | null;
   };
 }
 let routes: any[] = [];
@@ -32,13 +29,9 @@ export interface IRoute {
   path: string;
   controller: (req: IAuthRequest) => Promise<any>;
   authorization?: boolean;
-  optionalAuth?: boolean;
-  authCheckType?: string[];
   validation?: any;
 }
-//const routeHandlerCache = new Map();
 const createRouteHandler = (controller: Function, path: string) => {
-
   const handler = async (req: any, res: any, next: any) => {
     try {
       const startTime = Date.now();
@@ -56,42 +49,23 @@ const createRouteHandler = (controller: Function, path: string) => {
       next(err);
     }
   };
-
-  // routeHandlerCache.set(cacheKey, handler);
   return handler;
 };
 const routesInit = async (app: any) => {
   try {
     routes = await routeLoader.loadAllRoutes();
     for (const route of routes) {
-      const {
-        method,
-        path,
-        controller,
-        authorization,
-        optionalAuth,
-        authCheckType,
-        validation,
-      } = route as IRoute | any;
+      const { method, path, controller, authorization, validation } =
+        route as IRoute | any;
       const routeHandler = createRouteHandler(controller, path);
 
       let middlewares = [];
 
       if (authorization) {
         middlewares.push((req: any, _: any, next: any) => {
-          // For optional-auth routes we skip role enforcement (allowTo = []) and
-          // silence the internal "UNAUTHORIZED" log so that guests don't spam the
-          // console; a missing/invalid token is swallowed and the caller continues
-          // as a guest to receive a "general view" from the controller.
-          checkAuthentication(req, optionalAuth ? [] : (authCheckType || []), !!optionalAuth)
+          checkAuthentication(req)
             .then(() => next())
-            .catch((err: any) => {
-              if (optionalAuth) {
-                req.user = null;
-                return next();
-              }
-              next(err);
-            });
+            .catch((err: any) => next(err));
         });
       }
       // For the multi validation in the single route ( File Uploading issue ko lagi )

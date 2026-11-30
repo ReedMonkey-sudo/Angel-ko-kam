@@ -8,7 +8,6 @@ interface EnvConfig {
   DATABASE_URL: string;
   JWT_SECRET: string;
   TIMEZONE: string;
-  SMS_AUTH_TOKEN?: string;
   MAIL_SERVICE?: string;
   MAIL_HOST?: string;
   MAIL_PORT?: string;
@@ -21,10 +20,8 @@ interface EnvConfig {
   REDIS_TLS?: string;
   FRONTEND_URL?: string;
   API_KEY?: string;
-  CLOUDINARY_CLOUD_NAME: string;
-  CLOUDINARY_API_KEY?: string;
-  CLOUDINARY_API_SECRET?: string;
-  CLOUDINARY_UPLOAD_PRESET?: string;
+  OPENAI_API_KEY?: string;
+  OPENAI_MODEL?: string;
 }
 
 const env: EnvConfig = {
@@ -34,7 +31,6 @@ const env: EnvConfig = {
   DATABASE_URL: process.env.DATABASE_URL || "",
   JWT_SECRET: process.env.JWT_SECRET || "",
   TIMEZONE: process.env.TIMEZONE || "Asia/Kathmandu",
-  SMS_AUTH_TOKEN: process.env.SMS_AUTH_TOKEN,
   MAIL_SERVICE: process.env.MAIL_SERVICE,
   MAIL_HOST: process.env.MAIL_HOST,
   MAIL_PORT: process.env.MAIL_PORT,
@@ -53,16 +49,8 @@ const env: EnvConfig = {
   FRONTEND_URL: process.env.FRONTEND_URL || "http://localhost:3000",
   REDIS_PASSWORD: process.env.REDIS_PASSWORD,
   API_KEY: process.env.API_KEY,
-  CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME || "",
-  CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,
-  CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET,
-  CLOUDINARY_UPLOAD_PRESET: process.env.CLOUDINARY_UPLOAD_PRESET,
+  OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+  OPENAI_MODEL: process.env.OPENAI_MODEL || "gpt-4o-mini",
 };
-
-if (!env.CLOUDINARY_CLOUD_NAME) {
-  throw new Error(
-    "Cloudinary cloud name is not configured. Set CLOUDINARY_CLOUD_NAME in your environment variables."
-  );
-}
 
 export default env;

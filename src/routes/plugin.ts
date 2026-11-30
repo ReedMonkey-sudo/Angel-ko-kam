@@ -9,8 +9,6 @@ interface RouteModule {
 export const routeConfig = [
   "admin",
   "user",
-  "staff",
-  "documents",
 ];
 class RouteLoader {
   private loadedRoutes: RouteModule[] = [];

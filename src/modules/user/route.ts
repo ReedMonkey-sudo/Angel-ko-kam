@@ -1,40 +1,45 @@
 import Controller from "./controller";
 
-const staffAccess = {
-  authorization: true,
-  authCheckType: ["staff"],
-};
-
 const routes = [
+  {
+    method: "post",
+    controller: Controller.createFirstUser,
+    path: "user",
+  },
+  {
+    method: "post",
+    controller: Controller.login,
+    path: "user/login",
+  },
   {
     method: "get",
     controller: Controller.list,
     path: "user",
-    ...staffAccess,
+    authorization: true,
   },
   {
     method: "get",
     controller: Controller.getById,
     path: "user/:id",
-    ...staffAccess,
+    authorization: true,
   },
   {
     method: "post",
     controller: Controller.create,
     path: "user",
-    ...staffAccess,
+    authorization: true,
   },
   {
     method: "patch",
     controller: Controller.update,
     path: "user/:id",
-    ...staffAccess,
+    authorization: true,
   },
   {
     method: "delete",
     controller: Controller.remove,
     path: "user/:id",
-    ...staffAccess,
+    authorization: true,
   },
 ];
 

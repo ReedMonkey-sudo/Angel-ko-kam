@@ -3,12 +3,17 @@ import users from "./schema";
 export type UserColumn = Omit<typeof users.$inferSelect, "password">;
 
 class Resource {
-  static toJson(student: UserColumn): UserColumn {
-    return student;
+  static toJson(user: UserColumn): UserColumn {
+    return {
+      id: user.id,
+      email: user.email,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
+    };
   }
 
-  static collection(students: UserColumn[]) {
-    return students.map(Resource.toJson);
+  static collection(users: UserColumn[]) {
+    return users.map(Resource.toJson);
   }
 }
 
