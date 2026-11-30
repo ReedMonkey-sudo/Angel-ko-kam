@@ -1,7 +1,6 @@
 import jwt from "jsonwebtoken";
 import env from "../config/env";
 import crypto from "crypto";
-import bcrypt from "bcryptjs";
 import logger from "@/config/logger";
 const sign = async (params: any, expiresIn: string) => {
   const secret: string = env.JWT_SECRET;
@@ -9,10 +8,6 @@ const sign = async (params: any, expiresIn: string) => {
     expiresIn: expiresIn as any,
   });
   return token;
-};
-const hashPassword = async (token: any) => {
-  const hashedPassword = bcrypt.hashSync(token, 10);
-  return hashedPassword;
 };
 const verify = async (token: any) => {
   const secret = env.JWT_SECRET || "";
@@ -83,7 +78,6 @@ const reverseTemp = async (token: string) => {
 export default {
   sign,
   verify,
-  hashPassword,
   generateTemp,
   reverseTemp,
   tempPasswordGenerator,
