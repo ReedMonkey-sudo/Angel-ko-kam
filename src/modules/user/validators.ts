@@ -2,7 +2,13 @@ import z from "zod";
 
 const optionalString = z.string().nullable().optional();
 const optionalNumeric = z
-  .union([z.string(), z.number()])
+  .union([
+    z.string().trim().regex(
+      /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/,
+      "Must be a valid numeric value",
+    ),
+    z.number().finite(),
+  ])
   .transform(String)
   .nullable()
   .optional();

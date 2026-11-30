@@ -1,3 +1,6 @@
+const numericStringPattern =
+  "^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$";
+
 const openApiSpec = {
   openapi: "3.0.3",
   info: {
@@ -85,7 +88,10 @@ const openApiSpec = {
           motherName: { type: "string", nullable: true },
           guardianName: { type: "string", nullable: true },
           annualFamilyIncome: {
-            oneOf: [{ type: "string" }, { type: "number" }],
+            oneOf: [
+              { type: "string", pattern: numericStringPattern, example: "25000" },
+              { type: "number", example: 25000 },
+            ],
             nullable: true,
           },
           highestEducation: { type: "string", nullable: true },
@@ -93,11 +99,17 @@ const openApiSpec = {
           educationBoard: { type: "string", nullable: true },
           graduationYear: { type: "integer", nullable: true },
           academicPercentage: {
-            oneOf: [{ type: "string" }, { type: "number" }],
+            oneOf: [
+              { type: "string", pattern: numericStringPattern, example: "82.5" },
+              { type: "number", example: 82.5 },
+            ],
             nullable: true,
           },
           academicGpa: {
-            oneOf: [{ type: "string" }, { type: "number" }],
+            oneOf: [
+              { type: "string", pattern: numericStringPattern, example: "3.5" },
+              { type: "number", example: 3.5 },
+            ],
             nullable: true,
           },
           firstChoiceCountry: { type: "string", nullable: true },
@@ -107,7 +119,10 @@ const openApiSpec = {
           preferredStudyLevel: { type: "string", nullable: true },
           preferredIntake: { type: "string", nullable: true },
           estimatedBudget: {
-            oneOf: [{ type: "string" }, { type: "number" }],
+            oneOf: [
+              { type: "string", pattern: numericStringPattern, example: "25000" },
+              { type: "number", example: 25000 },
+            ],
             nullable: true,
           },
           budgetCurrency: { type: "string", example: "NPR" },
