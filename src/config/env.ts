@@ -17,6 +17,7 @@ interface EnvConfig {
   API_KEY?: string;
   OPENAI_API_KEY?: string;
   OPENAI_MODEL?: string;
+  UPLOAD_DIR?: string;
 }
 
 const env: EnvConfig = {
@@ -35,6 +36,7 @@ const env: EnvConfig = {
   API_KEY: process.env.API_KEY,
   OPENAI_API_KEY: process.env.OPENAI_API_KEY,
   OPENAI_MODEL: process.env.OPENAI_MODEL || "gpt-4o-mini",
+  UPLOAD_DIR: process.env.UPLOAD_DIR,
 };
 
 export default env;

@@ -7,8 +7,13 @@ interface RouteModule {
   routes: any[];
 }
 export const routeConfig = [
-  "admin",
   "user",
+  "project",
+  "js_file",
+  "recon",
+  "file_processing",
+  "static_analysis",
+  "ast_analysis",
 ];
 class RouteLoader {
   private loadedRoutes: RouteModule[] = [];
