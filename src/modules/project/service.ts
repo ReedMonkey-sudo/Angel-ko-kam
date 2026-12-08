@@ -35,11 +35,7 @@ const list = async (params: unknown, ownerId: number) => {
   const parsed = paginationValidationSchema.safeParse(params ?? {});
   if (!parsed.success) return throwErrorOnValidation(parsed.error);
 
-  const all = await Model.findAllAndCount(parsed.data.page, parsed.data.limit);
-  return {
-    ...all,
-    items: all.items.filter((item) => item.ownerId === ownerId),
-  };
+  return Model.findAllAndCount(parsed.data.page, parsed.data.limit, ownerId);
 };
 
 const getById = async (id: number, ownerId: number) => {

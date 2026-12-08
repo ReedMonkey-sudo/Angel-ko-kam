@@ -53,7 +53,7 @@ class StaticAnalysisModel {
         .orderBy(finding.created_at)
         .limit(limit)
         .offset(offset),
-      db.select({ count: sql<number>`count(*)` }).from(finding),
+      db.select({ count: sql<number>`count(*)` }).from(finding).where(and(...conditions)),
     ]);
 
     return {
@@ -90,7 +90,7 @@ class StaticAnalysisModel {
   }
 
   static async deleteForScan(scanId: number) {
-    return await db.delete(finding).where(eq(finding.scan_id, scanId));
+    return await db.delete(finding).where(and(eq(finding.scan_id, scanId), eq(finding.type, "regex")));
   }
 }
 

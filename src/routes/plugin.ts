@@ -14,6 +14,11 @@ export const routeConfig = [
   "file_processing",
   "static_analysis",
   "ast_analysis",
+  "dynamic_analysis",
+  "finding",
+  "ai_conversation",
+  "report",
+  "job",
 ];
 class RouteLoader {
   private loadedRoutes: RouteModule[] = [];

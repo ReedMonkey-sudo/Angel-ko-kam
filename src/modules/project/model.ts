@@ -11,15 +11,17 @@ class Project {
     return Number(count);
   }
 
-  static async findAllAndCount(page: number, limit: number) {
+  static async findAllAndCount(page: number, limit: number, ownerId: number) {
     const offset = (page - 1) * limit;
     const [items, [{ count }]] = await Promise.all([
       db
         .select(Repository.selectQuery)
         .from(projects)
+        .where(eq(projects.owner_id, ownerId))
         .limit(limit)
         .offset(offset),
-      db.select({ count: sql<number>`count(*)` }).from(projects),
+      db.select({ count: sql<number>`count(*)` }).from(projects)
+        .where(eq(projects.owner_id, ownerId)),
     ]);
 
     const totalItems = Number(count);

@@ -87,6 +87,12 @@ describe("validateTargetUrl", () => {
     expect(validateTargetUrl("http://10.0.0.1").valid).toBe(false);
     expect(validateTargetUrl("http://172.16.0.1").valid).toBe(false);
     expect(validateTargetUrl("http://192.168.1.1").valid).toBe(false);
+    expect(validateTargetUrl("http://169.254.169.254").valid).toBe(false);
+    expect(validateTargetUrl("http://100.64.0.1").valid).toBe(false);
+  });
+
+  it("rejects embedded credentials", () => {
+    expect(validateTargetUrl("http://user:pass@example.com").valid).toBe(false);
   });
 
   it("rejects missing hostname", () => {

@@ -26,9 +26,15 @@ class ReconModel {
       error?: string | null;
     },
   ) {
+    const setParams: Partial<typeof scan.$inferInsert> = {
+      ...(params.status ? { status: params.status as any } : {}),
+      ...(params.startedAt ? { started_at: params.startedAt } : {}),
+      ...(params.completedAt ? { completed_at: params.completedAt } : {}),
+      ...(params.error !== undefined ? { error: params.error } : {}),
+    };
     const [result] = await db
       .update(scan)
-      .set(params as any)
+      .set(setParams)
       .where(eq(scan.id, id))
       .returning(Repository.selectScanQuery);
     return result ?? null;
@@ -56,7 +62,7 @@ class ReconModel {
         .where(eq(scan.project_id, projectId))
         .limit(limit)
         .offset(offset),
-      db.select({ count: sql<number>`count(*)` }).from(scan),
+      db.select({ count: sql<number>`count(*)` }).from(scan).where(eq(scan.project_id, projectId)),
     ]);
     return {
       items,

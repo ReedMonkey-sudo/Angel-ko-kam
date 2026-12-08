@@ -1,4 +1,4 @@
-import finding from "@/config/db/schema";
+import { finding } from "@/config/db/schema";
 
 const selectQuery = {
   id: finding.id,

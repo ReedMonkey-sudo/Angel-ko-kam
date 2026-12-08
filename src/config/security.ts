@@ -6,6 +6,11 @@ const PRIVATE_IP_PATTERNS = [
   /^::1$/,
   /^fc00:/,
   /^fe80:/,
+  /^169\.254\./,
+  /^100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\./,
+  /^::ffff:(?:127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2[0-9]|3[01])\.)/,
+  /^0x/,
+  /^[0-9]+$/,
   /^0\.0\.0\.0$/,
 ];
 
@@ -56,6 +61,9 @@ export function validateTargetUrl(input: string): UrlValidationResult {
 
   if (!parsed.hostname) {
     return { valid: false, error: "URL must have a hostname" };
+  }
+  if (parsed.username || parsed.password) {
+    return { valid: false, error: "URLs with embedded credentials are not allowed" };
   }
 
   if (isPrivateIp(parsed.hostname)) {

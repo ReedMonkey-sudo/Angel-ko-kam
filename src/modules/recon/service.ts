@@ -78,14 +78,29 @@ async function fetchWithTimeout(
   url: string,
   timeoutMs: number = MAX_FETCH_TIMEOUT,
 ): Promise<Response> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, { signal: controller.signal });
-    return response;
-  } finally {
-    clearTimeout(timeout);
+  let currentUrl = url;
+  for (let redirectCount = 0; redirectCount <= 5; redirectCount++) {
+    const validation = validateTargetUrl(currentUrl);
+    if (!validation.valid) throw new Error(validation.error || "Invalid target URL");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(validation.url!.href, {
+        signal: controller.signal,
+        redirect: "manual",
+      });
+      if (response.status >= 300 && response.status < 400) {
+        const location = response.headers.get("location");
+        if (!location) return response;
+        currentUrl = resolveUrl(currentUrl, location);
+        continue;
+      }
+      return response;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
+  throw new Error("Too many redirects");
 }
 
 function generateSafeFilename(originalName: string): string {

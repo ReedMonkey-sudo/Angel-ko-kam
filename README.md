@@ -45,6 +45,17 @@ Success returns HTTP 200 with `{ "data": {}, "message": "SUCCESS" }`. Errors ret
 | GET | `/api/user/{id}` | Bearer | Get an account |
 | PATCH | `/api/user/{id}` | Bearer | Update email/password |
 | DELETE | `/api/user/{id}` | Bearer | Delete an account |
+| GET | `/api/findings?project_id=&...` | Bearer | List and filter findings with risk classification |
+| GET | `/api/findings/{id}` | Bearer | Get a finding |
+| PATCH | `/api/findings/{id}/status` | Bearer | Update finding review status |
+| GET | `/api/findings/summary/{projectId}` | Bearer | Summarize finding severity and status |
+| POST | `/api/ai/conversations` | Bearer | Create an AI conversation |
+| GET | `/api/ai/conversations?project_id=` | Bearer | List project conversations |
+| POST | `/api/ai/findings/interpret` | Bearer | Interpret a finding and persist the conversation |
+| POST | `/api/ai/conversations/{id}/messages` | Bearer | Continue an AI conversation |
+| GET | `/api/reports/projects/{projectId}/pdf` | Bearer | Download a project PDF report |
+| POST | `/api/jobs` | Bearer | Queue a finding-summary background job |
+| GET | `/api/jobs/{id}` | Bearer | Read background job status |
 
 ## Scripts
 
@@ -55,8 +66,10 @@ Success returns HTTP 200 with `{ "data": {}, "message": "SUCCESS" }`. Errors ret
 - `npm run db:generate` / `db:push` / `db:pull` — Drizzle Kit
 - `npm run db:seed` — clear and seed the initial account
 
-## Next steps (not yet implemented)
+## Analysis features
 
-Scan modules (`scans`, `findings`, `reports`), analysis `engines/`, and the
-`services/ai` integration are not built yet. Redis/Bull config is present as
-scaffolding for the future scan job queue.
+The API now includes reconnaissance, static regex analysis, AST analysis,
+Playwright dynamic analysis, finding review and risk classification, LLM
+interpretation/remediation, persistent AI conversations, Bull background jobs,
+and PDF reports. Set `OPENAI_API_KEY` to enable LLM endpoints; configure Redis
+through the existing `REDIS_*` environment variables for background jobs.

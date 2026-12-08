@@ -129,9 +129,9 @@ const runAstAnalysis = async (
     rule_id: f.ruleId,
     title: f.title,
     description: f.description,
-    type: f.type,
-    severity: f.severity,
-    status: "pending",
+    type: f.type as any,
+    severity: f.severity as any,
+    status: "pending" as any,
     evidence: f.evidence,
     source_location: f.sourceLocation,
     line_number: f.lineNumber,
@@ -144,7 +144,7 @@ const runAstAnalysis = async (
 
   return {
     scanId: scan_id ?? null,
-    fileId,
+    fileId: file_id,
     findings: (created as FindingColumn[]).map(toFindingJson),
     rulesRun: rules ? rules.length : getAstRules().length,
     parseError,

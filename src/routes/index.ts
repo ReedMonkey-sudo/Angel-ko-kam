@@ -40,6 +40,12 @@ const createRouteHandler = (controller: Function, path: string) => {
       if (duration > 1000) {
         console.warn(`Slow API call: /api/${path} took ${duration}ms`);
       }
+      if (data?.kind === "file" && Buffer.isBuffer(data.buffer)) {
+        res.setHeader("Content-Type", data.contentType || "application/octet-stream");
+        res.setHeader("Content-Disposition", `attachment; filename="${data.filename || "download.bin"}"`);
+        res.send(data.buffer);
+        return;
+      }
       res.json({
         data,
         message: "SUCCESS",

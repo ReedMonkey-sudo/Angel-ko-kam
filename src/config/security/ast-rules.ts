@@ -31,12 +31,13 @@ export interface AstFinding {
 
 const getLocation = (node: Node): { start: number; end: number; line: number; column: number } => {
   const loc = node.loc;
+  const range = (node as any).range;
   if (!loc) {
     return { start: 0, end: 0, line: 0, column: 0 };
   }
   return {
-    start: loc.start.offset ?? 0,
-    end: loc.end.offset ?? 0,
+    start: range ? range[0] : 0,
+    end: range ? range[1] : 0,
     line: loc.start.line,
     column: loc.start.column,
   };
@@ -44,9 +45,10 @@ const getLocation = (node: Node): { start: number; end: number; line: number; co
 
 const getNodeSource = (code: string, node: Node): string => {
   const loc = node.loc;
-  if (!loc) return "";
-  const start = loc.start.offset ?? 0;
-  const end = loc.end.offset ?? start;
+  const range = (node as any).range;
+  if (!loc || !range) return "";
+  const start = range[0];
+  const end = range[1];
   return code.slice(start, end);
 };
 
@@ -174,9 +176,19 @@ export function runAstDetection(
       ecmaVersion: 2022,
       sourceType: "module",
       locations: true,
+      ranges: true,
     });
   } catch {
-    return findings;
+    try {
+      ast = acornParse(code, {
+        ecmaVersion: 2022,
+        sourceType: "script",
+        locations: true,
+        ranges: true,
+      });
+    } catch {
+      return findings;
+    }
   }
 
   const visit = (node: Node): void => {
@@ -535,9 +547,20 @@ export function parseAstSafely(code: string): { ast: Node | null; error: string 
       ecmaVersion: 2022,
       sourceType: "module",
       locations: true,
+      ranges: true,
     });
     return { ast, error: null };
-  } catch (err: any) {
-    return { ast: null, error: err.message || "Failed to parse JavaScript" };
+  } catch {
+    try {
+      const ast = acornParse(code, {
+        ecmaVersion: 2022,
+        sourceType: "script",
+        locations: true,
+        ranges: true,
+      });
+      return { ast, error: null };
+    } catch (err: any) {
+      return { ast: null, error: err.message || "Failed to parse JavaScript" };
+    }
   }
 }

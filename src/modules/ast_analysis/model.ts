@@ -1,6 +1,6 @@
 import { and, eq, sql } from "drizzle-orm";
 import db from "@/config/db/index";
-import finding from "@/config/db/schema";
+import { finding } from "@/config/db/schema";
 import Repository from "./repository";
 
 class AstAnalysisModel {
@@ -53,7 +53,7 @@ class AstAnalysisModel {
         .orderBy(finding.created_at)
         .limit(limit)
         .offset(offset),
-      db.select({ count: sql<number>`count(*)` }).from(finding),
+      db.select({ count: sql<number>`count(*)` }).from(finding).where(and(...conditions)),
     ]);
 
     return {
@@ -90,7 +90,7 @@ class AstAnalysisModel {
   }
 
   static async deleteForScan(scanId: number) {
-    return await db.delete(finding).where(eq(finding.scan_id, scanId));
+    return await db.delete(finding).where(and(eq(finding.scan_id, scanId), eq(finding.type, "ast")));
   }
 }
 
