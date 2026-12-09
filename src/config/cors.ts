@@ -6,7 +6,7 @@ const corsOptions = cors({
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization", "Api-Key"],
   credentials: true,
-  exposedHeaders: ["Authorization", "Api-Key"],
+  exposedHeaders: ["Authorization", "Api-Key", "X-Request-Id"],
   maxAge: 86400,
 });
 

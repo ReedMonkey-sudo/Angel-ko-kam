@@ -51,7 +51,6 @@ const createRouteHandler = (controller: Function, path: string) => {
         message: "SUCCESS",
       });
     } catch (err: any) {
-      console.error(err);
       next(err);
     }
   };

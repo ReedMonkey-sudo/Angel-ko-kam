@@ -12,6 +12,14 @@ describe("runAstAnalysisValidationSchema", () => {
     expect(result.success).toBe(true);
   });
 
+  it("accepts a null scan_id for uploaded files without a recon scan", () => {
+    const result = runAstAnalysisValidationSchema.safeParse({
+      file_id: 1,
+      scan_id: null,
+    });
+    expect(result.success).toBe(true);
+  });
+
   it("rejects missing file_id", () => {
     const result = runAstAnalysisValidationSchema.safeParse({});
     expect(result.success).toBe(false);

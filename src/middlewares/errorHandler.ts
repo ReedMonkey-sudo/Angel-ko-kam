@@ -4,9 +4,7 @@ import { DUPLICATE_INVITATION_ERROR, HTTP_STATUS } from "../utils/error";
 
 const errorHandler = (app: Express) => {
 	// Express error handling middleware
-	app.use((err: any, _: Request, res: Response, __: NextFunction) => {
-		logger.error(err);
-
+	app.use((err: any, req: Request, res: Response, __: NextFunction) => {
 		let statusCode = 500;
 		let errorResponse: any = {
 			success: false,
@@ -57,6 +55,15 @@ const errorHandler = (app: Express) => {
 			};
 		}
 
+		const requestId = res.locals.requestId as string | undefined;
+		errorResponse.requestId = requestId;
+		logger.error({
+			err,
+			requestId,
+			method: req.method,
+			path: req.path,
+			statusCode,
+		}, "API request failed");
 		res.status(statusCode).json(errorResponse);
 	});
 };

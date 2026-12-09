@@ -2,7 +2,7 @@ import z from "zod";
 
 export const runStaticAnalysisValidationSchema = z.object({
   file_id: z.coerce.number().int().positive(),
-  scan_id: z.coerce.number().int().positive().optional(),
+  scan_id: z.coerce.number().int().positive().nullable().optional(),
   rules: z.array(z.string()).optional(),
 });
 

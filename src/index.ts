@@ -19,20 +19,28 @@ const startServer = async () => {
 
     // 404 handler for /api routes
     server.use("/api", (req: Request, res: Response) => {
-      logger.warn(`❌ API route not found: ${req.path}`);
+      const requestId = res.locals.requestId as string | undefined;
+      logger.warn({
+        requestId,
+        method: req.method,
+        path: req.path,
+      }, "API route not found");
       res.status(404).json({
         success: false,
         error: "Not Found",
         message: `Api:${req.path} not found`,
+        requestId,
       });
     });
 
     // 404 handler for all other routes (catch-all)
     server.use((req: Request, res: Response) => {
+      const requestId = res.locals.requestId as string | undefined;
       res.status(404).json({
         success: false,
         error: "Not Found",
         message: `Route ${req.path} not found`,
+        requestId,
       });
     });
 
