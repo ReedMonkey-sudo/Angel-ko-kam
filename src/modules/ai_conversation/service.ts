@@ -50,27 +50,27 @@ const get = async (conversationId: number, ownerId: number) => {
   return { ...conversation, messages };
 };
 
-const callOpenAi = async (systemPrompt: string, messages: Array<{ role: "user" | "assistant"; content: string }>) => {
-  if (!env.OPENAI_API_KEY) throwErrorOnValidation("OPENAI_API_KEY is not configured");
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
+const callOpenRouter = async (systemPrompt: string, messages: Array<{ role: "user" | "assistant"; content: string }>) => {
+  if (!env.OPENROUTER_API_KEY) throwErrorOnValidation("OPENROUTER_API_KEY is not configured");
+  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+      Authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
     },
     body: JSON.stringify({
-      model: env.OPENAI_MODEL,
+      model: env.OPENROUTER_MODEL,
       messages: [{ role: "system", content: systemPrompt }, ...messages],
       temperature: 0.2,
     }),
   });
   if (!response.ok) {
     const text = await response.text();
-    throw new Error(`OpenAI request failed (${response.status}): ${text.slice(0, 500)}`);
+    throw new Error(`OpenRouter request failed (${response.status}): ${text.slice(0, 500)}`);
   }
   const payload = await response.json() as any;
   const content = payload?.choices?.[0]?.message?.content;
-  if (typeof content !== "string" || !content.trim()) throw new Error("OpenAI returned an empty response");
+  if (typeof content !== "string" || !content.trim()) throw new Error("OpenRouter returned an empty response");
   return content.trim();
 };
 
@@ -101,7 +101,7 @@ const interpretFinding = async (input: unknown, ownerId: number) => {
     finding.sourceLocation ? `Source: ${JSON.stringify(finding.sourceLocation)}` : null,
   ].filter(Boolean).join("\n");
 
-  const answer = await callOpenAi(
+  const answer = await callOpenRouter(
     `You are a JavaScript application security expert. Interpret findings accurately, avoid unsupported claims, and provide prioritized remediation with secure code guidance.\n\nFinding context:\n${findingContext}`,
     history.map((message) => ({ role: message.role, content: message.content })),
   );
@@ -116,7 +116,7 @@ const addMessage = async (conversationId: number, input: unknown, ownerId: numbe
   await AiConversationModel.addMessage(conversationId, "user", parsed.data!.content);
   const conversation = await AiConversationModel.getById(conversationId);
   const history = await AiConversationModel.getMessages(conversationId);
-  const answer = await callOpenAi(
+  const answer = await callOpenRouter(
     "You are a JavaScript application security expert. Give practical, accurate remediation advice and be explicit when context is insufficient.",
     history.map((message) => ({ role: message.role, content: message.content })),
   );

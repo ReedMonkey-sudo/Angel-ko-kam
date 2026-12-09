@@ -122,7 +122,7 @@ const runStaticAnalysis = async (
 
   // Delete existing findings for this scan/file if re-running
   if (scan_id) {
-    await StaticAnalysisModel.deleteForScan(scan_id);
+    await StaticAnalysisModel.deleteForScan(scan_id, file_id);
   }
 
   // Create findings

@@ -118,7 +118,7 @@ const runAstAnalysis = async (
 
   // Delete existing findings for this scan if re-running
   if (scan_id) {
-    await AstAnalysisModel.deleteForScan(scan_id);
+    await AstAnalysisModel.deleteForScan(scan_id, file_id);
   }
 
   // Create findings

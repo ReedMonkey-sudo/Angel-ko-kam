@@ -15,8 +15,8 @@ interface EnvConfig {
   REDIS_TLS?: string;
   FRONTEND_URL?: string;
   API_KEY?: string;
-  OPENAI_API_KEY?: string;
-  OPENAI_MODEL?: string;
+  OPENROUTER_API_KEY?: string;
+  OPENROUTER_MODEL?: string;
   UPLOAD_DIR?: string;
 }
 
@@ -31,11 +31,11 @@ const env: EnvConfig = {
   REDIS_PORT: process.env.REDIS_PORT || "6379",
   REDIS_USER: process.env.REDIS_USER,
   REDIS_TLS: process.env.REDIS_TLS,
-  FRONTEND_URL: process.env.FRONTEND_URL || "http://localhost:3000",
+  FRONTEND_URL: process.env.FRONTEND_URL || "http://localhost:5173",
   REDIS_PASSWORD: process.env.REDIS_PASSWORD,
   API_KEY: process.env.API_KEY,
-  OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-  OPENAI_MODEL: process.env.OPENAI_MODEL || "gpt-4o-mini",
+  OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY,
+  OPENROUTER_MODEL: process.env.OPENROUTER_MODEL || "openai/gpt-4o-mini",
   UPLOAD_DIR: process.env.UPLOAD_DIR,
 };
 

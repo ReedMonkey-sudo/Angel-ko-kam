@@ -89,8 +89,12 @@ class AstAnalysisModel {
     return result ?? null;
   }
 
-  static async deleteForScan(scanId: number) {
-    return await db.delete(finding).where(and(eq(finding.scan_id, scanId), eq(finding.type, "ast")));
+  static async deleteForScan(scanId: number, fileId: number) {
+    return await db.delete(finding).where(and(
+      eq(finding.scan_id, scanId),
+      eq(finding.file_id, fileId),
+      eq(finding.type, "ast"),
+    ));
   }
 }
 
